@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+version: 4
+final_space: true
+async: true
+
+upgrade:
+  notice: true
+  interval: 48h
+  auto: true
+  source: github
+
+palette:
+  white: "#ffffff"
+  dark_gray: "#636363"
+  dark_purple: "#6c3483"
+  lavender: "#967bb6"
+  dust_violet: "#7d5ba6"
+  muted_lavender: "#b39ddb"
+  soft_orange: "#ffb86c"
+  mint_green: "#43e6a2"
+
+console_title_template: |
+  {{ if .Root }}
+    [ADMIN]
+  {{ end }}
+  {{ if .Segments.GitStatus }}
+    {{ .Segments.GitStatus.RepoName }}
+  {{ else }}
+    {{ .Shell }} - {{ .ShellVersion }}
+  {{ end }}
+
+blocks:
+  - type: prompt
+    alignment: left
+    segments:
+      - type: session
+        style: plain
+        background: transparent
+        foreground: p:dark_gray
+        template: "\u256d\u2500"
+      - type: time
+        style: plain
+        background: transparent
+        foreground: p:dark_gray
+        template: "[{{ .CurrentDate | date .Format }}]"
+        options:
+          time_format: "20060102 15:04:05"
+      - type: path
+        style: plain
+        background: transparent
+        foreground: p:lavender
+        template: " {{ path .Path .Location }}"
+        options:
+          style: full
+
+  - type: prompt
+    alignment: left
+    newline: true
+    segments:
+      - type: session
+        style: plain
+        background: transparent
+        foreground: p:dark_gray
+        template: "\u2570\u2500"
+      - type: git
+        style: plain
+        background: transparent
+        foreground: p:dust_violet
+        template: "[{{ .HEAD }}]"
+        properties:
+          source: cli
+          branch_icon: ""
+        cache:
+          duration: 1h
+          strategy: folder
+      - type: text
+        style: plain
+        background: transparent
+        foreground: p:dust_violet
+        template: " \u276D"
+        cache:
+          duration: 12h
+          strategy: session
+
+  - type: prompt
+    alignment: right
+    newline: false
+    segments:
+      - type: git
+        alias: GitStatus
+        style: plain
+        background: transparent
+        foreground: p:dark_gray
+        template: "{{ if or .Working.Changed .Staging.Changed }}[ {{ end }}"
+        options:
+          fetch_status: true
+          source: cli
+      - type: text
+        alias: WorkingChanges
+        style: plain
+        background: transparent
+        foreground: p:soft_orange
+        template: "{{ .Segments.GitStatus.Working.String }}"
+      - type: text
+        style: plain
+        background: transparent
+        foreground: p:dark_gray
+        template: "{{ if and .Segments.GitStatus.Working.Changed .Segments.GitStatus.Staging.Changed }} | {{ end }}"
+      - type: text
+        alias: StagingChanges
+        style: plain
+        background: transparent
+        foreground: p:mint_green
+        template: "{{ .Segments.GitStatus.Staging.String }}"
+      - type: text
+        style: plain
+        background: transparent
+        foreground: p:dark_gray
+        template: "{{ if or .Segments.GitStatus.Working.Changed .Segments.GitStatus.Staging.Changed }} ]{{ end }}"
+
+secondary_prompt:
+  background: transparent
+  foreground: p:dust_violet
+  template: "   \u276D"

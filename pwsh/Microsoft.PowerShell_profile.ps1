@@ -1,22 +1,21 @@
-# Loads modules
+########## LOADS MODULES ##########
+if (-not (Get-Module -ListAvailable -Name posh-git)) {
+    Install-Module posh-git -Scope CurrentUser -Force -AllowClobber
+}
 Import-Module posh-git -ErrorAction SilentlyContinue
 
-Set-ExecutionPolicy Bypass -Scope Process
+########## INIT  OH-MY-POSH ##########
+$localOmp = Join-Path $HOME "Documents\Powershell\davide-pi.omp.yml"
 
-# Customizes the prompt style with timestamp, colors, and abbreviations.
-function Set-PoshGitStyle {
-    $GitPromptSettings.DefaultPromptPrefix.Text = '$(Get-Date -f "MM-dd HH:mm:ss") '
-    $GitPromptSettings.DefaultPromptPrefix.ForegroundColor = [ConsoleColor]::DarkGray
-
-    $GitPromptSettings.DefaultPromptSuffix.ForegroundColor = '#967bb6'
-
-    $GitPromptSettings.DefaultPromptAbbreviateHomeDirectory = $true
-    $GitPromptSettings.DefaultPromptPath.ForegroundColor = '#967bb6'
-    $GitPromptSettings.DefaultPromptWriteStatusFirst = $false
+if (Test-Path $localOmp) {
+    oh-my-posh init pwsh --config $localOmp | Invoke-Expression
+}
+else {
+    Write-Warning "oh-my-posh config not found at $($localOmp). Skipping initialization."
 }
 
-Set-PoshGitStyle
 
+########## FUNCTIONS ##########
 function Update-AllPackages {
     try {
         Write-Host "Upgrading Chocolatey packages..." -ForegroundColor Cyan
