@@ -1,42 +1,40 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": [
-        {
-            "command": "copy",
-            "keys": "ctrl+c"
-        },
-        {
-            "command": "paste",
-            "keys": "ctrl+v"
-        },
-        {
-            "command": "find",
-            "keys": "ctrl+f"
-        }
-    ],
+    "actions": [],
     "alwaysShowNotificationIcon": false,
     "copyFormatting": "none",
     "copyOnSelect": false,
     "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
     "disableAnimations": false,
+    "experimental.enableColorSelection": false,
+    "focusFollowMouse": false,
     "initialCols": 120,
-    "newTabMenu": [
+    "keybindings": [],
+    "newTabMenu":
+    [
         {
-            "type": "profile",
-            "profile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}"
+            "icon": null,
+            "profile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+            "type": "profile"
         },
         {
-            "type": "profile",
-            "profile": "{e42a0d95-558d-4755-92bf-0902eef350da}"
+            "icon": null,
+            "profile": "{e42a0d95-558d-4755-92bf-0902eef350da}",
+            "type": "profile"
         },
         {
-            "type": "profile",
-            "profile": "{dee4ade3-46d7-45a6-99ca-a1da5eb2221d}"
+            "icon": null,
+            "profile": "{dee4ade3-46d7-45a6-99ca-a1da5eb2221d}",
+            "type": "profile"
+        },
+        {
+            "type": "separator"
         },
         {
             "allowEmpty": false,
-            "entries": [
+            "entries":
+            [
                 {
                     "type": "remainingProfiles"
                 }
@@ -47,15 +45,18 @@
             "type": "folder"
         }
     ],
-    "profiles": {
-        "defaults": {
+    "profiles":
+    {
+        "defaults":
+        {
             "colorScheme": "One Half Dark",
             "elevate": true,
             "hidden": false,
-            "padding": "2",
-            "historySize": 9999
+            "historySize": 9999,
+            "padding": "2"
         },
-        "list": [
+        "list":
+        [
             {
                 "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
                 "hidden": false,
@@ -70,11 +71,11 @@
                 "startingDirectory": "C:\\__Workspaces\\Git"
             },
             {
+                "commandline": "csharprepl -f \"Microsoft.AspNetCore.App\" -u \"System\" -u \"System.Collections.Generic\" -u \"System.IO\" -u \"System.Linq\" -u \"System.Net.Http\" -u \"System.Threading\" -u \"System.Threading.Tasks\" -u \"System.Net.Http.Json\" -u \"Microsoft.AspNetCore.Builder\" -u \"Microsoft.AspNetCore.Hosting\" -u \"Microsoft.AspNetCore.Http\" -u \"Microsoft.AspNetCore.Routing\" -u \"Microsoft.Extensions.Configuration\" -u \"Microsoft.Extensions.DependencyInjection\" -u \"Microsoft.Extensions.Hosting\" -u \"Microsoft.Extensions.Logging\" -u \"System.Text.RegularExpressions\" -u \"System.Text.Json\"",
                 "guid": "{dee4ade3-46d7-45a6-99ca-a1da5eb2221d}",
                 "hidden": false,
-                "name": "C# Repl",
-                "commandline": "csharprepl -f \"Microsoft.AspNetCore.App\" -u \"System\" -u \"System.Collections.Generic\" -u \"System.IO\" -u \"System.Linq\" -u \"System.Net.Http\" -u \"System.Threading\" -u \"System.Threading.Tasks\" -u \"System.Net.Http.Json\" -u \"Microsoft.AspNetCore.Builder\" -u \"Microsoft.AspNetCore.Hosting\" -u \"Microsoft.AspNetCore.Http\" -u \"Microsoft.AspNetCore.Routing\" -u \"Microsoft.Extensions.Configuration\" -u \"Microsoft.Extensions.DependencyInjection\" -u \"Microsoft.Extensions.Hosting\" -u \"Microsoft.Extensions.Logging\" -u \"System.Text.RegularExpressions\" -u \"System.Text.Json\"",
-                "icon": "https://raw.githubusercontent.com/davide-pi/personal-dev-useful-stuff/refs/heads/main/terminal/icons/csharp.png"
+                "icon": "https://raw.githubusercontent.com/davide-pi/personal-dev-useful-stuff/refs/heads/main/terminal/icons/csharp.png",
+                "name": "C# Repl"
             },
             {
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
@@ -85,12 +86,26 @@
                 "commandline": "%SystemRoot%\\System32\\cmd.exe",
                 "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
                 "name": "Command Prompt"
+            },
+            {
+                "guid": "{1ad0988c-7c4a-5ddd-b09e-4eb2be78f626}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{93ccc8b9-b894-5a2b-b00b-2d4273b0866f}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
             }
         ]
     },
     "schemes": [],
+    "searchWebDefaultQueryUrl": "https://www.google.com/search?q=%22%s%22",
+    "showTabsFullscreen": true,
     "showTerminalTitleInTitlebar": true,
-    "startOnUserLogin": false,
+    "tabWidthMode": "equal",
     "themes": [],
     "useAcrylicInTabRow": true
 }

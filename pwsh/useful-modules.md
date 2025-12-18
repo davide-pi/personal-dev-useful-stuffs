@@ -4,9 +4,5 @@
    ```powershell
    Install-Module -Name posh-git -Scope CurrentUser -Force -ErrorAction Stop
    ```
-- [PwshSpectreConsole](https://pwshspectreconsole.com/guides/install/): wrapper for the awesome [Spectre Console](https://spectreconsole.net/) which you can use to make your PowerShell scripts more interesting.
-   ```powershell
-   Install-Module -Name PwshSpectreConsole -Scope CurrentUser -Force -ErrorAction Stop
-   ```
 
 _You can add more modules here as you discover useful ones!_
