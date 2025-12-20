@@ -54,35 +54,6 @@ blocks:
           style: full
 
   - type: prompt
-    alignment: left
-    newline: true
-    segments:
-      - type: session
-        style: plain
-        background: transparent
-        foreground: p:dark_gray
-        template: "\u2570\u2500"
-      - type: git
-        style: plain
-        background: transparent
-        foreground: p:dust_violet
-        template: "[{{ .HEAD }}]"
-        properties:
-          source: cli
-          branch_icon: ""
-        cache:
-          duration: 1h
-          strategy: folder
-      - type: text
-        style: plain
-        background: transparent
-        foreground: p:dust_violet
-        template: " \u276D"
-        cache:
-          duration: 12h
-          strategy: session
-
-  - type: prompt
     alignment: right
     newline: false
     segments:
@@ -117,6 +88,35 @@ blocks:
         background: transparent
         foreground: p:dark_gray
         template: "{{ if or .Segments.GitStatus.Working.Changed .Segments.GitStatus.Staging.Changed }} ]{{ end }}"
+
+  - type: prompt
+    alignment: left
+    newline: true
+    segments:
+      - type: session
+        style: plain
+        background: transparent
+        foreground: p:dark_gray
+        template: "\u2570\u2500"
+      - type: git
+        style: plain
+        background: transparent
+        foreground: p:dust_violet
+        template: "[{{ .HEAD }}]"
+        properties:
+          source: cli
+          branch_icon: ""
+        cache:
+          duration: 1h
+          strategy: folder
+      - type: text
+        style: plain
+        background: transparent
+        foreground: p:dust_violet
+        template: " \u276D"
+        cache:
+          duration: 12h
+          strategy: session
 
 secondary_prompt:
   background: transparent
